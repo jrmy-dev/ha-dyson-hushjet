@@ -1,0 +1,13 @@
+{
+  "domain": "dyson_hushjet",
+  "name": "Dyson HushJet (local)",
+  "codeowners": ["@jrmy-dev"],
+  "config_flow": true,
+  "documentation": "https://github.com/jrmy-dev/ha-dyson-hushjet",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/jrmy-dev/ha-dyson-hushjet/issues",
+  "loggers": ["custom_components.dyson_hushjet"],
+  "requirements": ["paho-mqtt>=2.1.0"],
+  "version": "0.1.0"
+}

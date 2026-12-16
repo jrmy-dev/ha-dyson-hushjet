@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dyson HushJet Purifier Compact",
+        "description": "Le purificateur est piloté sur votre réseau, sans le cloud Dyson. Le README explique comment obtenir son numéro de série et son mot de passe local.",
+        "data": {
+          "host": "Adresse IP",
+          "serial": "Numéro de série",
+          "password": "Mot de passe local"
+        },
+        "data_description": {
+          "host": "Donnez au purificateur un bail DHCP fixe dans votre box : il ne s'annonce pas sur le réseau.",
+          "serial": "Au format XXX-XX-XXXXXXXX.",
+          "password": "Le mot de passe MQTT local du purificateur, pas celui de votre compte MyDyson."
+        }
+      },
+      "reconfigure": {
+        "title": "Modifier la connexion",
+        "data": {
+          "host": "Adresse IP",
+          "password": "Mot de passe local"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Mot de passe local refusé",
+        "description": "Le purificateur a refusé son mot de passe local. Il change quand le Wi-Fi du purificateur est reconfiguré : récupérez-le à nouveau comme l'explique le README.",
+        "data": {
+          "password": "Mot de passe local"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Pas de réponse du purificateur à cette adresse, ou aucun état pour ce numéro de série.",
+      "invalid_auth": "Le purificateur a refusé le numéro de série ou le mot de passe local.",
+      "unknown": "Erreur inattendue, voir les journaux."
+    },
+    "abort": {
+      "already_configured": "Ce purificateur est déjà configuré.",
+      "reconfigure_successful": "La connexion a été mise à jour.",
+      "reauth_successful": "Le mot de passe local a été mis à jour."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "hepa_filter_life": { "name": "Durée de vie du filtre électrostatique" },
+      "carbon_filter_life": { "name": "Durée de vie du filtre à charbon" }
+    },
+    "switch": {
+      "night_mode": { "name": "Mode nuit" }
+    }
+  },
+  "exceptions": {
+    "not_connected": { "message": "Pas connecté au purificateur." },
+    "cannot_connect": { "message": "Pas de réponse du purificateur." },
+    "invalid_auth": { "message": "Le purificateur a refusé son mot de passe local." }
+  }
+}

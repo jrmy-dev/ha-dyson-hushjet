@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dyson HushJet Purifier Compact",
+        "description": "The purifier is controlled on your network, without the Dyson cloud. The README explains how to get its serial number and local password.",
+        "data": {
+          "host": "IP address",
+          "serial": "Serial number",
+          "password": "Local password"
+        },
+        "data_description": {
+          "host": "Give the purifier a fixed DHCP lease in your router: it does not announce itself on the network.",
+          "serial": "As XXX-XX-XXXXXXXX.",
+          "password": "The purifier's local MQTT password, not your MyDyson password."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the connection",
+        "data": {
+          "host": "IP address",
+          "password": "Local password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Local password refused",
+        "description": "The purifier refused its local password. It changes when the purifier's Wi-Fi is set up again: get it again as the README explains.",
+        "data": {
+          "password": "Local password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No answer from the purifier at this address, or no state for this serial number.",
+      "invalid_auth": "The purifier refused the serial number or the local password.",
+      "unknown": "Unexpected error, see the logs."
+    },
+    "abort": {
+      "already_configured": "This purifier is already set up.",
+      "reconfigure_successful": "The connection was updated.",
+      "reauth_successful": "The local password was updated."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "hepa_filter_life": { "name": "Electrostatic filter life" },
+      "carbon_filter_life": { "name": "Carbon filter life" }
+    },
+    "switch": {
+      "night_mode": { "name": "Night mode" }
+    }
+  },
+  "exceptions": {
+    "not_connected": { "message": "Not connected to the purifier." },
+    "cannot_connect": { "message": "No answer from the purifier." },
+    "invalid_auth": { "message": "The purifier refused its local password." }
+  }
+}
