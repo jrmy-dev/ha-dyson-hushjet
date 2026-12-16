@@ -95,7 +95,8 @@ right away. **Reconfigure** on the entry changes the address or the password lat
 
 - Home Assistant 2026.10.4.
 - A real HJ10 added through the config flow in a test Home Assistant: state, PM2.5/PM10 and
-  filter life read, pushes received.
+  filter life read, pushes received. That check ran before the last fixes to reconnection,
+  re-authentication and shutdown, which only the test suite covers.
 - The commands were checked against recordings of the real purifier, not yet sent from Home
   Assistant to a real unit.
 - The test suite replays MQTT sessions recorded on that purifier, firmware
