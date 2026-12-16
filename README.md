@@ -93,12 +93,12 @@ right away. **Reconfigure** on the entry changes the address or the password lat
 
 ## Tested
 
-- Home Assistant 2026.10.4.
+- Home Assistant 2026.10.4 and 2026.12.2.
 - A real HJ10 added through the config flow in a test Home Assistant: state, PM2.5/PM10 and
-  filter life read, pushes received. That check ran before the last fixes to reconnection,
-  re-authentication and shutdown, which only the test suite covers.
-- The commands were checked against recordings of the real purifier, not yet sent from Home
-  Assistant to a real unit.
+  filter life read, pushes received, and commands sent from Home Assistant (on at 30 %, then
+  off), each reflected in the state in under a second.
+- Preset `auto` and night mode were not switched from Home Assistant on the real unit; their
+  messages match the recordings of the purifier's own buttons and app.
 - The test suite replays MQTT sessions recorded on that purifier, firmware
   `0897PF.00.01.004.0007` (button presses, the MyDyson app, a speed change).
 
