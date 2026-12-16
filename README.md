@@ -124,6 +124,11 @@ docker run --rm -v "$PWD":/src -w /src python:3.14 sh -c \
 `tests/fixtures/` holds anonymised recordings from the real purifier (serial masked, no IP, no
 password), shared with the SmartThings driver.
 
+Releases follow [semantic versioning](https://semver.org) and are cut from the
+[conventional commits](https://www.conventionalcommits.org) by `scripts/release.sh`: it bumps
+`manifest.json`, writes [CHANGELOG.md](CHANGELOG.md), tags `vX.Y.Z` and creates the GitHub
+release that HACS offers as an update.
+
 ## License
 
 [Apache-2.0](LICENSE).
