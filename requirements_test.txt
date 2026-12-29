@@ -1,3 +1,6 @@
 # Pins Home Assistant 2026.10.4, the version the integration was tested on.
 pytest-homeassistant-custom-component==0.13.375
 ruff==0.17.7
+# Home Assistant's own pins for its dependencies (habluetooth...): newer releases break its
+# test plugin. Bump the tag together with the version above.
+-c https://raw.githubusercontent.com/home-assistant/core/2026.10.4/homeassistant/package_constraints.txt
