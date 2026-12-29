@@ -63,11 +63,12 @@ You need three things:
 
 ## Install
 
-With [HACS](https://hacs.xyz):
+With [HACS](https://hacs.xyz): search for **Dyson HushJet (local)**, install it and restart
+Home Assistant.
 
-1. HACS → ⋮ → **Custom repositories** → add `https://github.com/jrmy-dev/ha-dyson-hushjet`,
-   type **Integration**.
-2. Install **Dyson HushJet (local)** and restart Home Assistant.
+If the search finds nothing yet, your HACS has not refreshed its list: add the repository under
+HACS → ⋮ → **Custom repositories** (`https://github.com/jrmy-dev/ha-dyson-hushjet`, type
+**Integration**) instead.
 
 By hand: copy `custom_components/dyson_hushjet` into your Home Assistant `config/custom_components/`
 folder and restart.
