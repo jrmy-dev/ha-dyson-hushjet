@@ -13,6 +13,7 @@ from homeassistant.config_entries import SOURCE_USER
 from homeassistant.const import CONF_HOST, CONF_PASSWORD
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers.selector import TextSelectorType
 
 from .conftest import FakeClient
 
@@ -113,3 +114,17 @@ async def test_reauth_updates_the_password(
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reauth_successful"
     assert config_entry.data[CONF_PASSWORD] == "new"
+
+
+async def test_every_password_field_is_masked(
+    hass: HomeAssistant, fake_client: type[FakeClient], config_entry: MockConfigEntry
+) -> None:
+    config_entry.add_to_hass(hass)
+    forms = [
+        await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER}),
+        await config_entry.start_reconfigure_flow(hass),
+        await config_entry.start_reauth_flow(hass),
+    ]
+    for form in forms:
+        field = next(v for k, v in form["data_schema"].schema.items() if k == CONF_PASSWORD)
+        assert field.config["type"] == TextSelectorType.PASSWORD, form["step_id"]

@@ -11,6 +11,7 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_HOST, CONF_PASSWORD
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
 
 from .client import CannotConnect, HushJetClient, InvalidAuth
 from .const import CONF_SERIAL, DOMAIN, MODEL
@@ -18,6 +19,8 @@ from .const import CONF_SERIAL, DOMAIN, MODEL
 _LOGGER = logging.getLogger(__name__)
 
 STATE_TIMEOUT_S = 10
+
+PASSWORD_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 
 
 async def validate(hass: HomeAssistant, host: str, serial: str, password: str) -> None:
@@ -49,7 +52,7 @@ def _schema(defaults: dict[str, Any], with_serial: bool) -> vol.Schema:
     }
     if with_serial:
         fields[vol.Required(CONF_SERIAL, default=defaults.get(CONF_SERIAL, vol.UNDEFINED))] = str
-    fields[vol.Required(CONF_PASSWORD)] = str
+    fields[vol.Required(CONF_PASSWORD)] = PASSWORD_SELECTOR
     return vol.Schema(fields)
 
 
@@ -132,6 +135,6 @@ class HushJetConfigFlow(ConfigFlow, domain=DOMAIN):
                 )
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=vol.Schema({vol.Required(CONF_PASSWORD): str}),
+            data_schema=vol.Schema({vol.Required(CONF_PASSWORD): PASSWORD_SELECTOR}),
             errors=errors,
         )
